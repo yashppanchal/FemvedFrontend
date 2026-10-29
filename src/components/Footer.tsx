@@ -33,11 +33,11 @@ export function Footer() {
                     Our story
                   </Link>
                 </li>
-                <li className="footer__item">
+                {/* <li className="footer__item">
                   <Link className="footer__link" to="/meet-the-team">
                     Meet the team
                   </Link>
-                </li>
+                </li>*/}
               </ul>
             </div>
 
