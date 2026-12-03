@@ -19,6 +19,7 @@ interface TurnstileRenderOptions {
   "error-callback"?: () => void;
   theme?: "light" | "dark" | "auto";
   action?: string;
+  appearance?: "always" | "execute" | "interaction-only";
 }
 
 interface TurnstileApi {
@@ -76,6 +77,11 @@ interface TurnstileProps {
   onExpire?: () => void;
   /** Fired when the widget errors or the script fails to load. */
   onError?: () => void;
+  /**
+   * "always" (default) shows the widget box; "interaction-only" keeps it hidden unless
+   * Cloudflare needs the visitor to click — use it where a visible box would break the design.
+   */
+  appearance?: "always" | "interaction-only";
 }
 
 /**
@@ -83,7 +89,7 @@ interface TurnstileProps {
  * Dependency-free — injects the Cloudflare script on mount.
  */
 const Turnstile = forwardRef<TurnstileHandle, TurnstileProps>(function Turnstile(
-  { siteKey, onVerify, onExpire, onError },
+  { siteKey, onVerify, onExpire, onError, appearance = "always" },
   ref,
 ) {
   const containerRef = useRef<HTMLDivElement>(null);
@@ -110,6 +116,7 @@ const Turnstile = forwardRef<TurnstileHandle, TurnstileProps>(function Turnstile
 
         widgetIdRef.current = window.turnstile.render(containerRef.current, {
           sitekey: siteKey,
+          appearance,
           callback: (token) => cbRef.current.onVerify(token),
           "expired-callback": () => cbRef.current.onExpire?.(),
           "error-callback": () => cbRef.current.onError?.(),
@@ -124,7 +131,7 @@ const Turnstile = forwardRef<TurnstileHandle, TurnstileProps>(function Turnstile
         widgetIdRef.current = null;
       }
     };
-  }, [siteKey]);
+  }, [siteKey, appearance]);
 
   return <div ref={containerRef} />;
 });

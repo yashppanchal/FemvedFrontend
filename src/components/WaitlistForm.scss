@@ -76,6 +76,11 @@ $pill-blush: #ead3cc;
     }
   }
 
+  // Turnstile renders nothing visible unless Cloudflare needs a click (interaction-only).
+  &__captcha {
+    display: flex;
+  }
+
   &__error {
     margin: 10px 0 0 26px;
     font-size: 13px;

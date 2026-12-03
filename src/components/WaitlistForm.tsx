@@ -1,11 +1,12 @@
-import { useId, useState, type FormEvent } from "react";
+import { useId, useRef, useState, type FormEvent } from "react";
 import { joinWaitlist } from "../api/waitlist";
 import { ApiError } from "../api/client";
 import { useCountry } from "../country/useCountry";
 import { isValidEmail } from "../validation";
+import Turnstile, { type TurnstileHandle, TURNSTILE_SITE_KEY } from "./Turnstile";
 import "./WaitlistForm.scss";
 
-type Status = "idle" | "submitting" | "success" | "error";
+type Status = "idle" | "verifying" | "submitting" | "success" | "error";
 
 export type WaitlistFormProps = {
   /** Tag stored with the signup to tell placements apart, e.g. "home-hero". */
@@ -20,7 +21,14 @@ export type WaitlistFormProps = {
   className?: string;
 };
 
-/** Email "sign-up pill" (Figma: Sign-up pill) that posts to POST /api/v1/waitlist. */
+/**
+ * Email "sign-up pill" (Figma: Sign-up pill) that posts to POST /api/v1/waitlist.
+ *
+ * Spam protection mirrors the contact/auth forms: a Cloudflare Turnstile token (verified
+ * by the API), a hidden honeypot field, and API-side per-IP rate limits. Turnstile runs in
+ * "interaction-only" mode so the design stays clean — a checkbox appears only when
+ * Cloudflare wants the visitor to click.
+ */
 export function WaitlistForm({
   source,
   id,
@@ -38,17 +46,18 @@ export function WaitlistForm({
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState<string | null>(null);
 
-  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    if (status === "submitting") return;
+  const turnstileRef = useRef<TurnstileHandle>(null);
+  const captchaTokenRef = useRef("");
+  /** True while a submit is waiting for Turnstile to hand us a token. */
+  const pendingSubmitRef = useRef(false);
 
+  const fail = (message: string) => {
+    setStatus("error");
+    setError(message);
+  };
+
+  const send = async (token: string) => {
     const trimmed = email.trim();
-    if (!isValidEmail(trimmed)) {
-      setStatus("error");
-      setError("Please enter a valid email address.");
-      return;
-    }
-
     setStatus("submitting");
     setError(null);
     try {
@@ -56,21 +65,73 @@ export function WaitlistForm({
         email: trimmed,
         source,
         countryCode: country === "UK" ? "GB" : country,
+        captchaToken: token,
         website,
       });
       setStatus("success");
       setEmail("");
     } catch (err) {
-      setStatus("error");
       if (err instanceof ApiError && err.status === 429) {
-        setError("Too many attempts. Please try again in a few minutes.");
+        fail("Too many attempts. Please try again in a few minutes.");
       } else if (err instanceof ApiError && err.status === 400) {
-        setError(
-          Object.values(err.errors ?? {})[0]?.[0] ?? "Please enter a valid email address.",
-        );
+        const errors = err.errors ?? {};
+        const emailError = errors.email?.[0] ?? errors.Email?.[0];
+        if (emailError) fail(emailError);
+        else if (errors.captchaToken || errors.CaptchaToken)
+          fail("We couldn't verify you're human. Please try again.");
+        else fail(Object.values(errors)[0]?.[0] ?? "Please enter a valid email address.");
       } else {
-        setError("Something went wrong. Please try again.");
+        fail("Something went wrong. Please try again.");
       }
+    } finally {
+      // Turnstile tokens are single-use — re-arm the widget for the next attempt.
+      captchaTokenRef.current = "";
+      turnstileRef.current?.reset();
+    }
+  };
+
+  const onSubmit = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (status === "submitting" || status === "verifying") return;
+
+    if (!isValidEmail(email.trim())) {
+      fail("Please enter a valid email address.");
+      return;
+    }
+
+    if (!TURNSTILE_SITE_KEY) {
+      fail("Bot verification is unavailable right now. Please try again later.");
+      return;
+    }
+
+    if (!captchaTokenRef.current) {
+      // The invisible check hasn't finished yet — submit as soon as it does.
+      pendingSubmitRef.current = true;
+      setStatus("verifying");
+      setError(null);
+      return;
+    }
+
+    void send(captchaTokenRef.current);
+  };
+
+  const onVerify = (token: string) => {
+    captchaTokenRef.current = token;
+    if (pendingSubmitRef.current) {
+      pendingSubmitRef.current = false;
+      void send(token);
+    }
+  };
+
+  const onCaptchaLost = () => {
+    captchaTokenRef.current = "";
+  };
+
+  const onCaptchaError = () => {
+    captchaTokenRef.current = "";
+    if (pendingSubmitRef.current) {
+      pendingSubmitRef.current = false;
+      fail("We couldn't verify you're human. Please refresh the page and try again.");
     }
   };
 
@@ -87,6 +148,8 @@ export function WaitlistForm({
       </div>
     );
   }
+
+  const busy = status === "submitting" || status === "verifying";
 
   return (
     <form id={id} className={rootClass} onSubmit={onSubmit} noValidate>
@@ -108,15 +171,11 @@ export function WaitlistForm({
           }}
           aria-invalid={status === "error"}
           aria-describedby={error ? errorId : undefined}
-          disabled={status === "submitting"}
+          disabled={busy}
           required
         />
-        <button
-          type="submit"
-          className="waitlistForm__button"
-          disabled={status === "submitting"}
-        >
-          {status === "submitting" ? "Joining…" : buttonLabel}
+        <button type="submit" className="waitlistForm__button" disabled={busy}>
+          {status === "verifying" ? "Verifying…" : status === "submitting" ? "Joining…" : buttonLabel}
         </button>
       </div>
 
@@ -131,6 +190,19 @@ export function WaitlistForm({
         value={website}
         onChange={(e) => setWebsite(e.target.value)}
       />
+
+      {TURNSTILE_SITE_KEY ? (
+        <div className="waitlistForm__captcha">
+          <Turnstile
+            ref={turnstileRef}
+            siteKey={TURNSTILE_SITE_KEY}
+            appearance="interaction-only"
+            onVerify={onVerify}
+            onExpire={onCaptchaLost}
+            onError={onCaptchaError}
+          />
+        </div>
+      ) : null}
 
       {error ? (
         <p id={errorId} className="waitlistForm__error" role="alert">
