@@ -28,3 +28,8 @@ export function isNonNegativePrice(value: string | number): boolean {
   const num = typeof value === "string" ? Number(value) : value;
   return !Number.isNaN(num) && num >= 0;
 }
+
+/** Basic email shape check (the API performs the authoritative validation). */
+export function isValidEmail(value: string): boolean {
+  return value.length <= 254 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+}

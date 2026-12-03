@@ -39,6 +39,10 @@ interface ImportMetaEnv {
   readonly VITE_CLOUDINARY_CLOUD_NAME?: string;
   /** Unsigned upload preset (must allow unsigned uploads in Cloudinary dashboard). */
   readonly VITE_CLOUDINARY_UPLOAD_PRESET?: string;
+  /** Home page switch: "waitlist" (Figma landing, default) or "classic". See src/config/homeVariant.ts. */
+  readonly VITE_HOME_VARIANT?: string;
+  /** ISO date after which the waitlist home auto-reverts to classic. See src/config/homeVariant.ts. */
+  readonly VITE_HOME_WAITLIST_UNTIL?: string;
 }
 
 interface ImportMeta {

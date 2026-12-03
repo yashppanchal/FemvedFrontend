@@ -1,0 +1,1048 @@
+@use "sass:math";
+@use "../styles/variables" as *;
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Waitlist home — Figma "Waitlist home · v5 · desktop 1440" (frame 237:762).
+// Values below are taken from the Figma file; fluid clamp() sizes hit the exact
+// Figma value at 1440px wide and scale down for smaller screens.
+// ─────────────────────────────────────────────────────────────────────────────
+
+// Figma variables
+$deep: #56131b; // brand/deep
+$bronze: #a77f60; // brand/bronze
+$blush: #ead3cc; // brand/blush
+$rose: #b5787a; // brand/rose
+$on-dark: #fbefe0; // text/on-dark
+$muted: #6e554c; // text/muted
+$ink: #2b1015; // text/ink
+$cream: #faf5ee; // surface/cream
+$mist: #f7f0ec; // surface/mist
+
+$serif: "Libre Baskerville", Baskerville, Georgia, "Times New Roman", serif;
+$mono: "DM Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+$sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+
+$gutter: clamp(20px, 5vw, 72px);
+
+// Fluid size: exact `$px` at 1440 wide, never below `$min`.
+@function fluid($px, $min) {
+  @return clamp(#{$min}, #{math.div($px, 1440) * 100}vw, #{$px * 1px});
+}
+
+.wlHome {
+  font-family: $sans;
+  color: $ink;
+  overflow-x: clip;
+
+  // :where() keeps these resets at zero specificity so section rules override them.
+  :where(h1, h2, h3, p) {
+    margin: 0;
+  }
+
+  :where(ol, ul) {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  // Two-line serif headings: the second line is the italic one.
+  em {
+    display: block;
+    font-style: italic;
+  }
+}
+
+// ── Shared ───────────────────────────────────────────────────────────────────
+
+.wlEyebrow {
+  font-family: $mono;
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0.22em; // 2.42px @ 11px
+  line-height: normal;
+  text-transform: uppercase;
+
+  &--bronze {
+    color: $bronze;
+  }
+  &--blush {
+    color: $blush;
+  }
+  &--ink {
+    color: $ink;
+    font-size: 12px; // 2.64px tracking
+  }
+  &--muted {
+    color: $muted;
+  }
+  &--wide {
+    font-size: 12px;
+    letter-spacing: 0.24em; // 2.88px @ 12px
+  }
+  &--tight {
+    font-size: 12px;
+    letter-spacing: 0.12em; // 1.44px @ 12px
+  }
+}
+
+// "Button · Join the waitlist" (rounded)
+.wlPillButton {
+  display: inline-flex;
+  align-items: center;
+  border: 0;
+  border-radius: 30px;
+  padding: 18px 34px;
+  background: $deep;
+  color: $on-dark;
+  font-family: $sans;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 1.82px;
+  line-height: normal;
+  cursor: pointer;
+  transition: background-color 150ms ease;
+
+  &:hover {
+    background: $primary-hover;
+  }
+}
+
+// "Button / Primary" (square)
+.wlRectButton {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 2px;
+  padding: 16px 28px;
+  background: $deep;
+  color: $on-dark;
+  font-family: $sans;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 1.3px;
+  line-height: normal;
+  text-decoration: none;
+  transition: background-color 150ms ease;
+
+  &:hover {
+    background: $primary-hover;
+    color: $on-dark;
+  }
+}
+
+.wlPillButton,
+.wlRectButton,
+.wlEpisode__listen,
+.wlPodcast__feature {
+  &:focus-visible {
+    outline: 2px solid $blush;
+    outline-offset: 3px;
+  }
+}
+
+// ── Hero (237:773) ───────────────────────────────────────────────────────────
+
+.wlHero {
+  position: relative;
+  min-height: fluid(920, 640px);
+  display: flex;
+  align-items: flex-start;
+  overflow: hidden;
+  background: #2b1015;
+
+  &__img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 24.4%; // Figma crop: image at top -32.86% of a 234.74% tall fill
+  }
+
+  &__shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(34, 9, 15, 0.72) 0%, rgba(34, 9, 15, 0) 100%);
+  }
+
+  &__copy {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 30px;
+    padding: fluid(123, 64px) $gutter 64px clamp(20px, 7.64vw, 110px);
+  }
+
+  &__title {
+    max-width: 640px;
+    font-family: $serif;
+    font-weight: 400;
+    font-size: fluid(96, 44px);
+    line-height: 1.08;
+    letter-spacing: -0.02em; // -1.92px @ 96px
+    color: $on-dark;
+  }
+
+  &__lede {
+    max-width: 580px;
+    color: $on-dark;
+    line-height: 1.45;
+  }
+
+  &__tagline {
+    font-family: $serif;
+    font-style: italic;
+    font-size: fluid(24, 20px);
+    margin-bottom: 1.45em; // the empty line in the Figma text block
+  }
+
+  &__text {
+    font-size: fluid(18, 16px);
+  }
+
+  &__note {
+    font-family: $mono;
+    font-size: 12px;
+    letter-spacing: 0.24em; // 2.88px
+    color: $blush;
+  }
+}
+
+// ── Sound familiar (237:784) ─────────────────────────────────────────────────
+
+.wlFamiliar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: fluid(170, 88px) $gutter;
+  background: $cream;
+  text-align: center;
+
+  &__title {
+    margin-top: 24px;
+    max-width: 1100px;
+    font-family: $serif;
+    font-weight: 400;
+    font-size: fluid(64, 34px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: $deep;
+  }
+
+  &__diary {
+    width: 100%;
+    max-width: 760px;
+    margin-top: fluid(70, 44px);
+    text-align: left;
+  }
+
+  &__entry {
+    display: flex;
+    align-items: center;
+    gap: clamp(16px, 2.8vw, 40px);
+    padding: 20px 0;
+    border-bottom: 1px solid $deep;
+  }
+
+  &__day {
+    flex: 0 0 auto;
+    width: clamp(44px, 4.2vw, 60px);
+    font-family: $mono;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    color: $rose;
+  }
+
+  &__quote {
+    font-family: $serif;
+    font-style: italic;
+    font-size: fluid(32, 20px);
+    line-height: 1.24;
+    color: $deep;
+  }
+
+  &__closing {
+    margin-top: fluid(70, 44px);
+    max-width: 1100px;
+    font-family: $serif;
+    font-size: fluid(48, 28px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: $deep;
+  }
+}
+
+// ── The evidence (237:810) ───────────────────────────────────────────────────
+
+.wlEvidence {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: fluid(880, 560px);
+  background: $deep;
+  color: $on-dark;
+
+  &__media {
+    position: relative;
+    overflow: hidden;
+    min-height: 420px;
+  }
+
+  &__img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &__wash {
+    position: absolute;
+    inset: 0;
+    background: rgba(86, 19, 27, 0.62);
+  }
+
+  &__intro {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 26px;
+    // Figma: copy at x=64 with a 640px text box inside a 720px column (16px on the right).
+    padding: fluid(64, 32px) fluid(16, 16px) fluid(64, 32px) fluid(64, 24px);
+
+    .wlEyebrow {
+      line-height: 1.5;
+    }
+  }
+
+  &__title {
+    max-width: 640px;
+    font-family: $serif;
+    font-weight: 400;
+    font-size: fluid(54, 30px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: $on-dark;
+  }
+
+  &__stats {
+    align-self: start;
+    width: 100%;
+    max-width: 620px;
+    padding: 77px $gutter 0 clamp(20px, 2.78vw, 40px);
+    box-sizing: content-box;
+  }
+
+  &__stat {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    padding: 46px 0;
+    border-bottom: 1px solid $on-dark;
+
+    &:last-child {
+      border-bottom: 0;
+    }
+  }
+
+  // Number right-aligned so its end sits at x=238 of a 270px box; unit raised at its corner.
+  &__figure {
+    flex: 0 0 auto;
+    display: flex;
+    justify-content: flex-end;
+    width: clamp(150px, 18.75vw, 270px);
+    font-family: $serif;
+    font-weight: 400;
+    line-height: normal;
+    white-space: nowrap;
+  }
+
+  &__value {
+    font-size: fluid(108, 64px);
+    letter-spacing: -0.04em; // -4.32px @ 108px
+  }
+
+  &__unit {
+    flex: 0 0 auto;
+    width: clamp(20px, 2.22vw, 32px);
+    margin-top: 10px;
+    font-size: fluid(30, 20px);
+  }
+
+  &__detail {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    max-width: 300px;
+  }
+
+  &__text {
+    font-size: fluid(21, 17px);
+    line-height: 1.45;
+  }
+
+  &__source {
+    font-family: $mono;
+    font-size: 11px;
+    line-height: 1.5;
+    letter-spacing: 0.22em;
+    color: $blush;
+  }
+}
+
+// ── The system (237:838) ─────────────────────────────────────────────────────
+
+.wlSystem {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: $cream;
+
+  &__left {
+    padding: 62px $gutter 62px $gutter;
+  }
+
+  &__title {
+    margin-top: 30px;
+    font-family: $serif;
+    font-weight: 400;
+    font-size: fluid(50, 30px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: $deep;
+  }
+}
+
+// Flow: Sleep → Mind → Body → Your routine (Figma "Flow", 560 × 560)
+.wlFlow {
+  --step: 155px;
+  position: relative;
+  margin-top: 60px;
+  padding: 14px 0 0 56px;
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: 13px;
+    top: 34px;
+    width: 1px;
+    height: calc(3 * var(--step));
+    background: $rose;
+  }
+
+  &__step {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: var(--step);
+
+    &--end {
+      height: auto;
+    }
+  }
+
+  &__dot {
+    position: absolute;
+    left: -49px; // x=7 in Figma
+    top: 20px;
+  }
+
+  &__step--end &__dot {
+    left: -55px; // x=1, 26px dot
+    top: 14px;
+  }
+
+  &__label {
+    font-family: $serif;
+    font-style: italic;
+    font-size: 46px;
+    line-height: 57px;
+    color: $ink;
+  }
+
+  &__step--end &__label {
+    font-style: normal;
+    font-size: 52px;
+    line-height: 64px;
+    color: $deep;
+  }
+
+  &__caption {
+    margin: 4px 0 0 2px;
+    font-family: $mono;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    color: $bronze;
+  }
+
+  &__step--end &__caption {
+    margin-top: 4px;
+    color: $deep;
+  }
+
+  &__arrow {
+    position: absolute;
+    left: -48px;
+    top: 89.5px;
+    font-family: $serif;
+    font-size: 18px;
+    line-height: 1;
+    color: $rose;
+  }
+}
+
+// Life-stage map (Figma "img/system", 720 × 900). Positions are Figma px → %.
+.wlMap {
+  position: relative;
+  aspect-ratio: 720 / 900;
+  overflow: hidden;
+  container-type: inline-size;
+
+  &__img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &__tint {
+    position: absolute;
+    inset: 0;
+    background: rgba(107, 92, 82, 0.22);
+  }
+
+  &__axis {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.7);
+
+    &--v {
+      left: 50%;
+      top: 0;
+      width: 1px;
+      height: 100%;
+    }
+
+    &--h {
+      left: calc(50 / 720 * 100%);
+      top: calc(440 / 900 * 100%);
+      width: calc(620 / 720 * 100%);
+      height: 1px;
+    }
+  }
+
+  &__line {
+    position: absolute;
+    left: calc((var(--cx) - var(--len) / 2) / 720 * 100%);
+    top: calc(var(--cy) / 900 * 100%);
+    width: calc(var(--len) / 720 * 100%);
+    height: 1.2px;
+    transform: translateY(-50%) rotate(var(--angle));
+    transform-origin: 50% 50%;
+  }
+
+  &__stage {
+    position: absolute;
+    left: calc(var(--x) / 720 * 100%);
+    top: calc(var(--y) / 900 * 100%);
+    color: $white;
+  }
+
+  &__dot {
+    display: block;
+  }
+
+  &__name {
+    position: absolute;
+    left: 23px;
+    top: -1px;
+    font-family: $sans;
+    font-weight: 500;
+    font-size: clamp(10px, 1.94cqw, 14px);
+    letter-spacing: 0.14em; // 1.96px @ 14px
+    white-space: nowrap;
+  }
+
+  &__num {
+    position: absolute;
+    left: 23px;
+    top: 17px;
+    font-family: $serif;
+    font-style: italic;
+    font-size: clamp(10px, 1.8cqw, 13px);
+  }
+
+  &__caption {
+    position: absolute;
+    font-family: $mono;
+    font-size: 11px;
+    letter-spacing: 0.3em; // 3.3px
+    white-space: pre;
+    color: $white;
+
+    &--left {
+      left: calc(31 / 720 * 100%);
+      top: calc(207.5 / 900 * 100%);
+      transform: translate(-50%, -50%) rotate(-90deg);
+    }
+
+    &--right {
+      left: calc(693 / 720 * 100%);
+      top: calc(692.5 / 900 * 100%);
+      transform: translate(-50%, -50%) rotate(90deg);
+    }
+  }
+
+  // Phone-width map: keep labels inside the image and drop the decorative side captions.
+  @container (max-width: 520px) {
+    &__caption {
+      display: none;
+    }
+
+    &__stage--flip &__name,
+    &__stage--flip &__num {
+      left: auto;
+      right: 23px;
+      text-align: right;
+    }
+  }
+}
+
+// ── How it works (237:896) ───────────────────────────────────────────────────
+
+.wlHow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: fluid(160, 88px) clamp(20px, 3.75vw, 54px) fluid(140, 80px);
+  background: $cream;
+
+  &__head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    text-align: center;
+  }
+
+  &__title {
+    max-width: 1200px;
+    font-family: $serif;
+    font-weight: 400;
+    font-size: fluid(60, 32px);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    color: $deep;
+  }
+
+  &__sub {
+    max-width: 640px;
+    font-size: fluid(18, 16px);
+    line-height: 1.55;
+    color: $muted;
+  }
+
+  &__steps {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 312px));
+    justify-content: center;
+    gap: 28px;
+    width: 100%;
+    margin-top: fluid(80, 48px);
+  }
+
+  &__cta {
+    margin-top: fluid(150, 64px);
+  }
+}
+
+.wlStep {
+  display: flex;
+  flex-direction: column;
+
+  // Rendered app-preview card from the Figma "Dream · 0n" frames (312 × 490), cut from a
+  // single export of the section. Replace with per-card exports when available.
+  &__visual {
+    aspect-ratio: 312 / 490;
+    background-repeat: no-repeat;
+    background-size: calc(1440 / 312 * 100%) auto;
+    background-position:
+      calc((54 + 340 * var(--i)) / 1128 * 100%)
+      calc(462 / 1010 * 100%);
+  }
+
+  &__n {
+    margin-top: 36px;
+    font-family: $serif;
+    font-style: italic;
+    font-size: 18px;
+    line-height: normal;
+    color: $rose;
+  }
+
+  &__title {
+    margin-top: 12px;
+    font-family: $serif;
+    font-weight: 400;
+    font-size: 26px;
+    line-height: normal;
+    color: $deep;
+  }
+
+  &__text {
+    margin-top: 12px;
+    max-width: 290px;
+    font-size: 15px;
+    line-height: 1.55;
+    color: $muted;
+  }
+}
+
+// ── Podcast (237:1593) ───────────────────────────────────────────────────────
+
+.wlPodcast {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 22px;
+  padding: fluid(120, 72px) $gutter;
+  background: $deep;
+  color: $on-dark;
+
+  &__title {
+    max-width: 900px;
+    font-family: $serif;
+    font-weight: 400;
+    font-size: fluid(46, 28px);
+    line-height: 1.18;
+    color: $on-dark;
+  }
+
+  &__intro {
+    max-width: 760px;
+    font-size: fluid(18, 16px);
+    line-height: 1.55;
+  }
+
+  &__row {
+    display: flex;
+    gap: clamp(32px, 4.44vw, 64px);
+    width: 100%;
+    padding-top: 32px;
+  }
+
+  &__featured {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    flex: 0 1 600px;
+    min-width: 0;
+  }
+
+  &__feature {
+    position: relative;
+    display: block;
+    aspect-ratio: 600 / 338;
+    border-radius: 6px;
+    overflow: hidden;
+
+    &:hover .wlPodcast__play {
+      transform: translate(-50%, -50%) scale(1.06);
+    }
+  }
+
+  &__featureImg {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+
+  &__play {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 72px;
+    height: 72px;
+    transform: translate(-50%, -50%);
+    transition: transform 150ms ease;
+
+    img {
+      display: block;
+    }
+  }
+
+  &__playIcon {
+    position: absolute;
+    left: 26px;
+    top: 23px;
+  }
+
+  &__caption {
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  &__episodes {
+    flex: 0 1 560px;
+    min-width: 0;
+  }
+
+  &__episodesHead {
+    font-family: $mono;
+    font-weight: 500;
+    font-size: 12px;
+    letter-spacing: 0.1em; // 1.2px
+    color: $blush;
+  }
+}
+
+.wlEpisode {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 24px 0;
+  border-top: 1px solid $on-dark;
+
+  &__img {
+    flex: 0 0 72px;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+
+  &__meta {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    max-width: 440px;
+  }
+
+  &__duration {
+    font-family: $mono;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    color: $blush;
+  }
+
+  &__title {
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  &__listen {
+    padding: 6px 14px;
+    border: 1px solid $on-dark;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.08em; // 0.88px
+    white-space: pre;
+    color: $on-dark;
+    text-decoration: none;
+    transition:
+      background-color 150ms ease,
+      color 150ms ease;
+
+    &:hover {
+      background: $on-dark;
+      color: $deep;
+    }
+  }
+}
+
+// ── WhatsApp community (237:1627) ────────────────────────────────────────────
+
+.wlCommunity {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  padding: fluid(120, 72px) $gutter;
+  background: $mist;
+  text-align: center;
+
+  &__title {
+    max-width: 900px;
+    font-family: $serif;
+    font-weight: 400;
+    font-size: fluid(46, 28px);
+    line-height: 1.18;
+    color: $deep;
+  }
+
+  &__text {
+    max-width: 720px;
+    font-size: fluid(18, 16px);
+    line-height: 1.55;
+    color: $muted;
+  }
+
+  &__mosaic {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 312px));
+    grid-auto-rows: clamp(160px, 19.44vw, 280px);
+    gap: 12px;
+    width: 100%;
+    max-width: 1284px;
+    margin-top: 28px;
+  }
+
+  &__photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 8px;
+
+    &--wide {
+      grid-column: span 2;
+    }
+  }
+}
+
+// ── Join (237:1641) ──────────────────────────────────────────────────────────
+
+.wlJoin {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: fluid(900, 620px);
+  padding: 96px $gutter fluid(148, 72px);
+  overflow: hidden;
+  background: #2b1015;
+  text-align: center;
+
+  &__img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &__shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(34, 9, 15, 0.15) 0%, rgba(34, 9, 15, 0.75) 100%);
+  }
+
+  &__copy {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+  }
+
+  &__title {
+    max-width: 1240px;
+    font-family: $serif;
+    font-weight: 400;
+    font-size: fluid(64, 34px);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+    color: $on-dark;
+  }
+
+  &__sub {
+    max-width: 760px;
+    font-family: $serif;
+    font-style: italic;
+    font-size: fluid(24, 19px);
+    line-height: 1.5;
+    color: $on-dark;
+  }
+}
+
+// ── Responsive ───────────────────────────────────────────────────────────────
+
+@media (max-width: 1100px) {
+  .wlHow__steps {
+    grid-template-columns: repeat(2, minmax(0, 312px));
+    row-gap: 56px;
+  }
+
+  .wlPodcast__row {
+    flex-direction: column;
+  }
+
+  .wlPodcast__featured,
+  .wlPodcast__episodes {
+    flex-basis: auto;
+    width: 100%;
+    max-width: 600px;
+  }
+}
+
+@media (max-width: 900px) {
+  .wlEvidence,
+  .wlSystem {
+    grid-template-columns: 1fr;
+  }
+
+  .wlEvidence__stats {
+    box-sizing: border-box;
+    max-width: none;
+    padding: 24px $gutter 32px;
+  }
+
+  .wlSystem__left {
+    padding-top: 72px;
+    padding-bottom: 48px;
+  }
+}
+
+@media (max-width: 640px) {
+  .wlFlow {
+    --step: 124px;
+    padding-left: 48px;
+  }
+
+  .wlFlow__label {
+    font-size: 36px;
+    line-height: 45px;
+  }
+
+  .wlFlow__step--end .wlFlow__label {
+    font-size: 40px;
+    line-height: 50px;
+  }
+
+  .wlFlow__dot {
+    left: -41px;
+    top: 15px;
+  }
+
+  .wlFlow__step--end .wlFlow__dot {
+    left: -47px;
+    top: 12px;
+  }
+
+  .wlFlow__arrow {
+    left: -40px;
+    top: 72px;
+  }
+
+  .wlFlow::before {
+    top: 29px;
+  }
+
+  .wlEvidence__stat {
+    gap: 18px;
+    padding: 32px 0;
+  }
+
+  .wlHow__steps {
+    grid-template-columns: minmax(0, 360px);
+  }
+
+  .wlCommunity__mosaic {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .wlCommunity__photo--wide {
+    grid-column: span 2;
+  }
+}

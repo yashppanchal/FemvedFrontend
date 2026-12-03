@@ -5,8 +5,11 @@ import { BenefitsBentoGrid } from "../components/BenefitsBentoGrid";
 import { PodcastSection } from "../components/PodcastSection";
 import { CommunitySection } from "../components/CommunitySection";
 import { usePageTitle } from "../usePageTitle";
+import { HOME_VARIANT } from "../config/homeVariant";
+import HomeWaitlist from "./HomeWaitlist";
 
-export default function Home() {
+/** The original home page — shown when the home switch is set to "classic". */
+function HomeClassic() {
   usePageTitle("Women's Wellness Platform");
   return (
     <div className="home">
@@ -17,4 +20,9 @@ export default function Home() {
       <CommunitySection />
     </div>
   );
+}
+
+/** Home page switch — see src/config/homeVariant.ts. */
+export default function Home() {
+  return HOME_VARIANT === "waitlist" ? <HomeWaitlist /> : <HomeClassic />;
 }

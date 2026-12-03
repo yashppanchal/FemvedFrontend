@@ -10,8 +10,10 @@ import {
 import {
   GUIDED_NAV_LOADING_SECTION,
   STATIC_NAV_SECTIONS,
+  WELLNESS_LIBRARY_NAV_SECTION,
   type NavSection,
 } from "../nav/menu";
+import { IS_WAITLIST_HOME } from "../config/homeVariant";
 import {
   getGuidedNavSectionsSnapshot,
   loadGuidedNavSections,
@@ -149,7 +151,12 @@ export function NavBar() {
       ? [GUIDED_NAV_LOADING_SECTION]
       : treeGuidedSections;
 
-  const navSections = [...guidedNavSections, ...STATIC_NAV_SECTIONS];
+  // While the waitlist home campaign is live, Wellness Library is hidden from the header.
+  const staticNavSections = IS_WAITLIST_HOME
+    ? STATIC_NAV_SECTIONS.filter((s) => s.id !== WELLNESS_LIBRARY_NAV_SECTION.id)
+    : STATIC_NAV_SECTIONS;
+
+  const navSections = [...guidedNavSections, ...staticNavSections];
 
   const isAdmin = user?.role.id === ROLE_ADMIN.id;
   const canViewExpertDashboard =

@@ -5,15 +5,13 @@ import {
   optimizeCloudinaryImageUrl,
 } from "../cloudinary/image";
 import RevealOnScroll from "./RevealOnScroll";
+import { WHATSAPP_COMMUNITY_URL } from "../constants";
 // import community1 from "../assets/homepage/community/1.png";
 // import community2 from "../assets/homepage/community/2.png";
 // import community3 from "../assets/homepage/community/3.png";
 // import community4 from "../assets/homepage/community/4.png";
 // import community5 from "../assets/homepage/community/5.png";
 // import community6 from "../assets/homepage/community/6.png";
-
-const WHATSAPP_COMMUNITY_URL =
-  "https://chat.whatsapp.com/LddWvDj6pKGLC1gHRhfKje?mode=gi_t";
 
 const community1 =
   "https://res.cloudinary.com/dh8aj0hzw/image/upload/v1772965686/1_zjy3rp.png";
