@@ -716,12 +716,6 @@ $gutter: clamp(20px, 5vw, 72px);
     color: $on-dark;
   }
 
-  &__intro {
-    max-width: 760px;
-    font-size: fluid(18, 16px);
-    line-height: 1.55;
-  }
-
   &__row {
     display: flex;
     gap: clamp(32px, 4.44vw, 64px);

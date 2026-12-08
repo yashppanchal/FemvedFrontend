@@ -2,7 +2,7 @@ import type { CSSProperties } from "react";
 import "./HomeWaitlist.scss";
 import { WaitlistForm } from "../components/WaitlistForm";
 import { usePageTitle } from "../usePageTitle";
-import { WHATSAPP_COMMUNITY_URL, YOUTUBE_CHANNEL_URL } from "../constants";
+import { WHATSAPP_COMMUNITY_URL } from "../constants";
 
 import heroImg from "../assets/waitlist-home/hero.jpg";
 import evidenceImg from "../assets/waitlist-home/evidence.jpg";
@@ -119,26 +119,25 @@ const STEPS = [
   },
 ];
 
-/** Episode links point at the channel until individual episode URLs are provided. */
-const PODCAST_FEATURE_URL = YOUTUBE_CHANNEL_URL;
+const PODCAST_FEATURE_URL = "https://www.youtube.com/watch?v=-eQH5j0iCkM&t=35s";
 const EPISODES = [
   {
     img: episode1Img,
-    duration: "18m",
-    title: "The luteal uglies explained: why PMS anxiety happens",
-    url: YOUTUBE_CHANNEL_URL,
+    duration: "49m",
+    title: "Told it's just stress? What your bladder and gut are really telling you. With Dr Sula Windgassen",
+    url: "https://www.youtube.com/watch?v=-3kcSdbE5gg&t=55s",
   },
   {
     img: episode2Img,
     duration: "37m",
     title: "Is it anxiety, ADHD or perimenopause? With Dr Agnes Simone",
-    url: YOUTUBE_CHANNEL_URL,
+    url: "https://www.youtube.com/watch?v=8wJDI9iy8fw&t=1414s",
   },
   {
     img: episode3Img,
-    duration: "11m",
-    title: "Your morning cortisol window: the 90-minute routine for your hormones",
-    url: YOUTUBE_CHANNEL_URL,
+    duration: "52m",
+    title: "What to fix before you get pregnant: preconception nutrition and your microbiome",
+    url: "https://www.youtube.com/watch?v=OpAtzGFgcXo&t=1353s",
   },
 ];
 
@@ -349,11 +348,6 @@ export default function HomeWaitlist() {
         <h2 className="wlPodcast__title">
           Listen to our podcast. <em>Find your answers, and feel understood.</em>
         </h2>
-        <p className="wlPodcast__intro">
-          Honest conversations about our cyclical rhythm, with experts at the top of their
-          field. The science, the wisdom and what to do first. It's how we've been learning
-          what you need.
-        </p>
         <div className="wlPodcast__row">
           <div className="wlPodcast__featured">
             <a
@@ -361,7 +355,7 @@ export default function HomeWaitlist() {
               href={PODCAST_FEATURE_URL}
               target="_blank"
               rel="noreferrer"
-              aria-label="Watch: Your most powerful age (episode 42)"
+              aria-label="Watch: Why Western medicine alone won't balance your hormones"
             >
               <img className="wlPodcast__featureImg" src={podcastFeatureImg} alt="" />
               <span className="wlPodcast__play" aria-hidden="true">
