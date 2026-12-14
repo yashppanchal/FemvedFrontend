@@ -53,6 +53,22 @@
     0 1px 0 rgba(15, 15, 16, 0.06);
 }
 
+/* Waitlist header (Figma "Nav"): cream bar, content inside a 72px gutter. */
+.layout__header--waitlist {
+  background: rgba(250, 245, 238, 0.94); /* surface/cream */
+}
+
+.layout__header--waitlist.layout__header--scrolled {
+  border-bottom: none;
+  box-shadow: 0 10px 28px rgba(43, 16, 21, 0.08);
+}
+
+.layout__headerInner {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 5vw, 72px);
+}
+
 .layout__main {
   flex: 1;
 }

@@ -36,6 +36,12 @@ export const WELLNESS_LIBRARY_NAV_PATH = "/wellness-library";
 /** Target route for Workplaces top-level nav (single click, no dropdown). */
 export const WORKPLACES_NAV_PATH = "/workplaces";
 
+/** Team page: founders, then the expert practitioners. Replaces /learn/know-your-experts. */
+export const KNOW_YOUR_TEAM_PATH = "/learn/know-your-team";
+
+/** Founders page (Figma "Founders · desktop 1440"). */
+export const FOUNDERS_PATH = "/learn/founders";
+
 /** Legacy library category URLs still registered as placeholder routes. */
 const LIBRARY_CATEGORY_PLACEHOLDER_ROUTES: Array<{ path: string; title: string }> = [
   { path: "/library/address-health-concerns", title: "Address Health Concerns" },
@@ -97,8 +103,8 @@ export const NAV_SECTIONS: NavSection[] = [
       },
       {
         type: "internal",
-        label: "Know Your Experts",
-        path: "/learn/know-your-experts",
+        label: "Know Your Team",
+        path: KNOW_YOUR_TEAM_PATH,
       },
     ],
   },
@@ -119,6 +125,15 @@ export const HOLISTIC_TREATMENTS_NAV_SECTION: NavSection =
 /** Workplaces — single top-level link between Holistic Treatments and Learn. */
 export const WORKPLACES_NAV_SECTION: NavSection =
   NAV_SECTIONS.find((s) => s.id === "workplaces")!;
+
+/**
+ * Header tabs while the waitlist campaign is live: only Workplaces and Learn
+ * (Guided 1:1 Care, Holistic Treatments and Wellness Library are hidden; their routes still work).
+ */
+export const WAITLIST_NAV_SECTIONS: NavSection[] = [
+  WORKPLACES_NAV_SECTION,
+  LEARN_NAV_SECTION,
+];
 
 /** Static nav sections shown regardless of guided-tree API availability. */
 export const STATIC_NAV_SECTIONS: NavSection[] = [

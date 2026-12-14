@@ -1,10 +1,16 @@
 import { useEffect, useState } from "react";
 import { fetchPublicExperts } from "../api/experts";
 import type { PublicExpert } from "../api/experts";
+import { Link } from "react-router-dom";
 import RevealOnScroll from "../components/RevealOnScroll";
+import { FOUNDERS } from "../data/founders";
+import { FOUNDERS_PATH } from "../nav/menu";
+import { usePageTitle } from "../usePageTitle";
 import "./KnowYourExperts.scss";
 
+/** "Know Your Team": the founders, then the expert practitioners. */
 export default function KnowYourExperts() {
+  usePageTitle("Know Your Team");
   const [experts, setExperts] = useState<PublicExpert[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -25,7 +31,43 @@ export default function KnowYourExperts() {
       {/* ── Hero ── */}
       <RevealOnScroll className="experts__hero">
         <p className="experts__heroLabel">Learn</p>
-        <h1 className="experts__heroTitle">Know Your Experts</h1>
+        <h1 className="experts__heroTitle">Know Your Team</h1>
+      </RevealOnScroll>
+
+      {/* ── Founders ── */}
+      <RevealOnScroll className="experts__founders">
+        <div className="experts__gridHeader">
+          <p className="experts__sectionLabel">Our Founders</p>
+          <h2 className="experts__sectionTitle">The women behind femved</h2>
+        </div>
+
+        <div className="experts__grid">
+          {FOUNDERS.map((founder) => (
+            <Link
+              key={founder.id}
+              className="expertCard founderCard"
+              to={`${FOUNDERS_PATH}#${founder.id}`}
+            >
+              <div className="expertCard__imageWrap founderCard__imageWrap">
+                <img
+                  className="expertCard__image"
+                  src={founder.image}
+                  alt={founder.name}
+                  loading="lazy"
+                />
+              </div>
+              <div className="expertCard__body">
+                <h3 className="expertCard__name">{founder.name}</h3>
+                <p className="expertCard__title">{founder.role}</p>
+                <p className="founderCard__headline">{founder.headline}</p>
+              </div>
+            </Link>
+          ))}
+        </div>
+
+        <Link className="experts__foundersLink" to={FOUNDERS_PATH}>
+          Read their stories →
+        </Link>
       </RevealOnScroll>
 
       {/* ── Intro copy ── */}

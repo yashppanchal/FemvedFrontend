@@ -3,6 +3,7 @@ import "./HomeWaitlist.scss";
 import { WaitlistForm } from "../components/WaitlistForm";
 import { usePageTitle } from "../usePageTitle";
 import { WHATSAPP_COMMUNITY_URL } from "../constants";
+import { WAITLIST_FORM_ID } from "../config/homeVariant";
 
 import heroImg from "../assets/waitlist-home/hero.jpg";
 import evidenceImg from "../assets/waitlist-home/evidence.jpg";
@@ -36,7 +37,6 @@ import joinImg from "../assets/waitlist-home/join.jpg";
  * kept; the design's nav and footer frames are intentionally not used.
  */
 
-const WAITLIST_FORM_ID = "waitlist";
 
 const DIARY = [
   { day: "1ST", quote: "“New month. New me.”" },

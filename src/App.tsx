@@ -9,8 +9,13 @@ import type { CSSProperties, ReactNode } from "react";
 import { useEffect, useState } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import { CookieConsentProvider } from "./consent/useCookieConsent";
+import { IS_WAITLIST_HOME } from "./config/homeVariant";
+import { FOUNDERS_PATH, WORKPLACES_NAV_PATH } from "./nav/menu";
 
 const PAGE_TRANSITION_MS = 320;
+
+/** Pages that lay out their own full-width sections (no `.container` wrapper on <main>). */
+const FULL_BLEED_PATHS = new Set(["/", WORKPLACES_NAV_PATH, FOUNDERS_PATH]);
 
 function PageTransition({ children }: { children: ReactNode }) {
   const [phase, setPhase] = useState<"enter" | "exit">("exit");
@@ -39,7 +44,7 @@ function PageTransition({ children }: { children: ReactNode }) {
 export default function App() {
   const location = useLocation();
   const [isAtTop, setIsAtTop] = useState(true);
-  const isHome = location.pathname === "/";
+  const isFullBleed = FULL_BLEED_PATHS.has(location.pathname);
 
   useEffect(() => {
     let raf = 0;
@@ -89,15 +94,15 @@ export default function App() {
           <div className="layout">
             <a href="#main-content" className="skipLink">Skip to content</a>
             <header
-              className={`layout__header ${isAtTop ? "layout__header--atTop" : "layout__header--scrolled"}`}
+              className={`layout__header ${isAtTop ? "layout__header--atTop" : "layout__header--scrolled"}${IS_WAITLIST_HOME ? " layout__header--waitlist" : ""}`}
             >
-              <div className="container">
+              <div className={IS_WAITLIST_HOME ? "layout__headerInner" : "container"}>
                 <NavBar />
               </div>
             </header>
 
             <main id="main-content" className="layout__main">
-              {isHome ? (
+              {isFullBleed ? (
                 <RevealOnScroll className="layout__pageReveal">
                   <PageTransition key={location.key}>
                     <Outlet />

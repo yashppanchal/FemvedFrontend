@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { createBrowserRouter, Navigate } from "react-router-dom";
 import App from "../App";
-import { INTERNAL_NAV_ROUTES } from "../nav/menu";
+import { FOUNDERS_PATH, INTERNAL_NAV_ROUTES, KNOW_YOUR_TEAM_PATH } from "../nav/menu";
 import AllPrograms from "../pages/AllPrograms";
 import Contact from "../pages/Contact";
 import CategoryProgramsPage from "../pages/CategoryProgramsPage";
@@ -19,6 +19,7 @@ import AdminDashboard from "../pages/AdminDashboard";
 import ExpertDashboard from "../pages/ExpertDashboard";
 import OurStory from "../pages/OurStory";
 import KnowYourExperts from "../pages/KnowYourExperts";
+import Founders from "../pages/Founders";
 import NotFound from "../pages/NotFound";
 import OrderHistory from "../pages/OrderHistory";
 import PaymentCancel from "../pages/PaymentCancel";
@@ -96,7 +97,13 @@ export const router = createBrowserRouter([
         path: "/learn/founders-story",
         element: <Navigate to="/our-story" replace />,
       },
-      { path: "/learn/know-your-experts", element: <KnowYourExperts /> },
+      { path: KNOW_YOUR_TEAM_PATH, element: <KnowYourExperts /> },
+      {
+        path: "/learn/know-your-experts",
+        element: <Navigate to={KNOW_YOUR_TEAM_PATH} replace />,
+      },
+      { path: FOUNDERS_PATH, element: <Founders /> },
+      { path: "/founders", element: <Navigate to={FOUNDERS_PATH} replace /> },
       { path: "/learn/podcast", element: <Podcast /> },
       { path: "/learn/articles", element: <Articles /> },
       { path: "/holistic-treatments/retreats", element: <Retreats /> },
@@ -117,7 +124,7 @@ export const router = createBrowserRouter([
           r.path !== "/our-story" &&
           r.path !== "/meet-the-team" &&
           r.path !== "/learn/founders-story" &&
-          r.path !== "/learn/know-your-experts" &&
+          r.path !== KNOW_YOUR_TEAM_PATH &&
           r.path !== "/learn/podcast" &&
           r.path !== "/learn/articles" &&
           r.path !== "/holistic-treatments/retreats",

@@ -10,10 +10,10 @@ import {
 import {
   GUIDED_NAV_LOADING_SECTION,
   STATIC_NAV_SECTIONS,
-  WELLNESS_LIBRARY_NAV_SECTION,
+  WAITLIST_NAV_SECTIONS,
   type NavSection,
 } from "../nav/menu";
-import { IS_WAITLIST_HOME } from "../config/homeVariant";
+import { IS_WAITLIST_HOME, WAITLIST_FORM_ID } from "../config/homeVariant";
 import {
   getGuidedNavSectionsSnapshot,
   loadGuidedNavSections,
@@ -109,6 +109,8 @@ export function NavBar() {
   }, [isAccessTokenValid]);
 
   useEffect(() => {
+    // The waitlist header has no Guided 1:1 Care menu, so skip loading its data.
+    if (IS_WAITLIST_HOME) return;
     let cancelled = false;
     const snapshot = getGuidedNavSectionsSnapshot(country);
 
@@ -151,12 +153,10 @@ export function NavBar() {
       ? [GUIDED_NAV_LOADING_SECTION]
       : treeGuidedSections;
 
-  // While the waitlist home campaign is live, Wellness Library is hidden from the header.
-  const staticNavSections = IS_WAITLIST_HOME
-    ? STATIC_NAV_SECTIONS.filter((s) => s.id !== WELLNESS_LIBRARY_NAV_SECTION.id)
-    : STATIC_NAV_SECTIONS;
-
-  const navSections = [...guidedNavSections, ...staticNavSections];
+  // While the waitlist campaign is live the header shows only Workplaces and Learn.
+  const navSections = IS_WAITLIST_HOME
+    ? WAITLIST_NAV_SECTIONS
+    : [...guidedNavSections, ...STATIC_NAV_SECTIONS];
 
   const isAdmin = user?.role.id === ROLE_ADMIN.id;
   const canViewExpertDashboard =
@@ -173,6 +173,25 @@ export function NavBar() {
     setOpenMobileSections(new Set());
   };
 
+  /** "Join the waitlist" → the form at the bottom of the waitlist home. */
+  const joinWaitlistLink = (className: string, onNavigate?: () => void) => (
+    <Link
+      className={className}
+      to={`/#${WAITLIST_FORM_ID}`}
+      onClick={() => {
+        onNavigate?.();
+        // Already on the home page with the same hash: the router won't re-scroll.
+        if (pathname === "/") {
+          document
+            .getElementById(WAITLIST_FORM_ID)
+            ?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      }}
+    >
+      Join the waitlist
+    </Link>
+  );
+
   const toggleMobileSection = (id: string) => {
     setOpenMobileSections((prev) => {
       const next = new Set(prev);
@@ -183,7 +202,10 @@ export function NavBar() {
   };
 
   return (
-    <div className="navBar" ref={rootRef}>
+    <div
+      className={`navBar${IS_WAITLIST_HOME ? " navBar--waitlist" : ""}`}
+      ref={rootRef}
+    >
       <button
         type="button"
         className="hamburger"
@@ -318,6 +340,7 @@ export function NavBar() {
       </div>
 
       <div className="navAuth">
+        {IS_WAITLIST_HOME && joinWaitlistLink("navAuth__join")}
         {isAuthenticated ? (
           <div className={`userMenu ${userMenuOpen ? "userMenu--open" : ""}`}>
             <button
@@ -390,7 +413,7 @@ export function NavBar() {
               </div>
             </div>
           </div>
-        ) : (
+        ) : IS_WAITLIST_HOME ? null : (
           <Link className="navAuth__login" to="/login">
             Login
           </Link>
@@ -613,13 +636,17 @@ export function NavBar() {
                 </div>
               ) : (
                 <div className="mobileDrawer__section">
-                  <Link
-                    className="mobileDrawer__loginBtn"
-                    to="/login"
-                    onClick={closeMobileMenu}
-                  >
-                    Login
-                  </Link>
+                  {IS_WAITLIST_HOME ? (
+                    joinWaitlistLink("mobileDrawer__loginBtn", closeMobileMenu)
+                  ) : (
+                    <Link
+                      className="mobileDrawer__loginBtn"
+                      to="/login"
+                      onClick={closeMobileMenu}
+                    >
+                      Login
+                    </Link>
+                  )}
                 </div>
               )}
             </div>

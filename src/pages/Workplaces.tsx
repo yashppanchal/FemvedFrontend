@@ -1,35 +1,52 @@
-import { FaArrowRight } from "react-icons/fa";
-import "./Articles.scss";
+import { useCallback, useState } from "react";
 import "./Workplaces.scss";
-import RevealOnScroll from "../components/RevealOnScroll";
+import { WorkplacesContactModal } from "../components/WorkplacesContactModal";
+import { usePageTitle } from "../usePageTitle";
+import heroImg from "../assets/workplaces/hero.jpg";
 
-const CORPORATE_URL = "https://corporate.femved.com/";
-
+/** Figma "Workplaces · waitlist · desktop 1440" (node 272:762). */
 export default function Workplaces() {
+  usePageTitle("Workplaces");
+  const [contactOpen, setContactOpen] = useState(false);
+  const closeContact = useCallback(() => setContactOpen(false), []);
+
   return (
-    <section className="page workplaces">
-      <RevealOnScroll className="workplaces__hero">
-        <div className="workplaces__heroOverlay" aria-hidden />
-        <div className="workplaces__heroInner container">
-          <h1 className="workplaces__heroTitle">
-            A new standard in employee wellbeing by Femved
+    <div className="wpPage">
+      <section className="wpHero">
+        <img className="wpHero__img" src={heroImg} alt="" />
+        <div className="wpHero__fade" aria-hidden="true" />
+        <div className="wpHero__shade" aria-hidden="true" />
+
+        <div className="wpHero__copy">
+          <h1 className="wpHero__title">
+            <span>The next chapter</span> <span>of women's wellness</span>{" "}
+            <span>
+              at work <em>is here.</em>
+            </span>
           </h1>
-          <p className="workplaces__heroSubtext">
-            Personalised wellbeing for modern teams, designed for sustainable
-            performance. A science-backed wellness programme created by doctors,
-            nutritionists and behavioural experts.
-          </p>
-          <a
-            className="articles__subscribeBtn"
-            href={CORPORATE_URL}
-            target="_blank"
-            rel="noopener noreferrer"
+          <div className="wpHero__text">
+            <p className="wpHero__lead">
+              A smarter, more engaging approach to women's health at work.
+            </p>
+            <p className="wpHero__body">
+              femved helps women build healthier routines around hormones, nutrition,
+              movement, sleep and emotional wellbeing, with rewards that make consistency
+              worthwhile.
+            </p>
+          </div>
+          <button
+            type="button"
+            className="wpHero__cta"
+            aria-haspopup="dialog"
+            onClick={() => setContactOpen(true)}
           >
-            Learn more
-            <FaArrowRight className="articles__subscribeIcon" aria-hidden />
-          </a>
+            Schedule a call
+          </button>
+          <p className="wpHero__note">Pilots now open for employers.</p>
         </div>
-      </RevealOnScroll>
-    </section>
+      </section>
+
+      <WorkplacesContactModal open={contactOpen} onClose={closeContact} />
+    </div>
   );
 }

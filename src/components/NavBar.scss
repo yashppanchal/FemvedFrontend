@@ -1,3 +1,5 @@
+@use "../styles/waitlist-tokens" as wl;
+
 .navBar {
   display: flex;
   align-items: center;
@@ -599,5 +601,120 @@ $mobile-breakpoint: 903px;
 
   .navAuth {
     margin-left: auto;
+  }
+}
+
+/* ---- Waitlist header (Figma "Nav": Workplaces · Waitlist home) ---- */
+/* Tabs on the left, logo centred, "Join the waitlist" on the right. */
+
+.navBar--waitlist {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  grid-template-areas: "menu brand auth";
+  align-items: center;
+  height: 96px;
+  padding: 0;
+  border-bottom: 1px solid wl.$line;
+
+  .hamburger {
+    grid-area: burger;
+    color: wl.$deep;
+  }
+
+  .brand {
+    grid-area: brand;
+  }
+
+  .brand__logo {
+    height: 46px;
+  }
+
+  .menu {
+    grid-area: menu;
+    justify-content: flex-start;
+    flex-wrap: nowrap;
+    gap: 36px;
+  }
+
+  .menu__button {
+    height: auto;
+    padding: 8px 0;
+    gap: 6px;
+    border: none;
+    border-radius: 0;
+    font-family: wl.$mono;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.22em; /* 2.42px @ 11px */
+    text-transform: uppercase;
+    color: wl.$deep;
+  }
+
+  .menu__button:hover {
+    background: transparent;
+    color: wl.$deep;
+    opacity: 0.65;
+  }
+
+  .menu__button--active {
+    color: wl.$deep;
+    text-decoration: underline;
+    text-underline-offset: 6px;
+  }
+
+  .menu__chevron {
+    font-size: 12px;
+  }
+
+  .menu__panel {
+    left: -10px;
+    right: auto;
+  }
+
+  .navAuth {
+    grid-area: auth;
+    justify-self: end;
+    margin-left: 0;
+    gap: 22px;
+  }
+}
+
+.navAuth__join {
+  padding-bottom: 6px;
+  border-bottom: 1px solid wl.$deep;
+  font-family: wl.$mono;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-decoration: none;
+  color: wl.$deep;
+  transition: opacity 180ms ease;
+}
+
+.navAuth__join:hover {
+  color: wl.$deep;
+  opacity: 0.65;
+}
+
+@media (max-width: $mobile-breakpoint) {
+  .navBar--waitlist {
+    grid-template-areas: "burger brand auth";
+    height: 72px;
+
+    .hamburger {
+      justify-self: start;
+    }
+
+    .brand__logo {
+      height: 38px;
+    }
+  }
+}
+
+@media (max-width: 560px) {
+  /* The drawer carries "Join the waitlist" on small phones. */
+  .navBar--waitlist .navAuth__join {
+    display: none;
   }
 }

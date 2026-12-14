@@ -1,75 +1,165 @@
-@use "../styles/variables" as *;
+@use "../styles/waitlist-tokens" as *;
 
-/* ================================================================
-   Workplaces – full-viewport hero (image + overlay copy)
-   ================================================================ */
+// ─────────────────────────────────────────────────────────────────────────────
+// Workplaces — Figma "Workplaces · waitlist · desktop 1440" (node 272:762).
+// fluid() sizes hit the Figma value at 1440px wide and scale down below it.
+// ─────────────────────────────────────────────────────────────────────────────
 
-$workplaces-hero-img: "https://res.cloudinary.com/dh8aj0hzw/image/upload/v1775902083/corporate_fwbeuj.jpg";
+$hero-bg: #290d12;
 
-.workplaces__hero {
+.wpPage {
+  font-family: $sans;
+  overflow-x: clip;
+
+  :where(h1, p) {
+    margin: 0;
+  }
+}
+
+.wpHero {
   position: relative;
-  width: 100vw;
-  margin-left: calc(50% - 50vw);
-  margin-right: calc(50% - 50vw);
-
-  min-height: 100vh;
-  min-height: 100dvh;
-  height: 100vh;
-  height: 100dvh;
-
   display: flex;
   align-items: center;
-  justify-content: center;
+  min-height: fluid(920, 600px);
+  padding: fluid(110, 64px) $gutter;
+  padding-left: fluid(110, 20px);
+  overflow: hidden;
+  background: $hero-bg;
+  color: $on-dark;
 
-  background:
-    linear-gradient(
-      105deg,
-      rgba(15, 15, 16, 0.72) 0%,
-      rgba(15, 15, 16, 0.48) 45%,
-      rgba(15, 15, 16, 0.38) 100%
-    ),
-    url($workplaces-hero-img) center / cover no-repeat;
+  // Photo fills the right 700 of 1440.
+  &__img {
+    position: absolute;
+    top: 0;
+    left: 51.39%;
+    width: 48.61%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top;
+  }
+
+  // 170px fade from the hero colour into the photo's left edge.
+  &__fade {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 51.39%;
+    width: 11.81%;
+    background: linear-gradient(90deg, $hero-bg, rgba($hero-bg, 0));
+  }
+
+  &__shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      rgba(34, 9, 15, 0.6) 0%,
+      rgba(34, 9, 15, 0.25) 45%,
+      rgba(34, 9, 15, 0) 56%
+    );
+  }
+
+  &__copy {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 30px;
+    max-width: 800px;
+  }
+
+  &__title {
+    font-family: $serif;
+    font-weight: 400;
+    font-size: fluid(72, 38px);
+    line-height: 1.08;
+    letter-spacing: -0.02em;
+
+    span {
+      display: block;
+    }
+
+    em {
+      font-style: italic;
+    }
+  }
+
+  &__text {
+    display: flex;
+    flex-direction: column;
+    gap: 35px; // the empty 24px line in Figma
+    max-width: 700px;
+  }
+
+  &__lead {
+    font-family: $serif;
+    font-style: italic;
+    font-size: fluid(24, 19px);
+    line-height: 1.45;
+  }
+
+  &__body {
+    font-size: fluid(18, 16px);
+    line-height: 1.45;
+  }
+
+  &__cta {
+    padding: 20px 40px;
+    border: 0;
+    border-radius: 26px;
+    background: $deep;
+    font: 500 13px/normal $sans;
+    letter-spacing: 0.12em; // 1.56px
+    text-transform: uppercase;
+    color: $on-dark;
+    cursor: pointer;
+    transition: background-color 180ms ease, transform 180ms ease;
+
+    &:hover {
+      background: #71142a;
+      transform: translateY(-1px);
+    }
+
+    &:focus-visible {
+      outline: 2px solid $blush;
+      outline-offset: 3px;
+    }
+  }
+
+  &__note {
+    font-family: $mono;
+    font-size: 12px;
+    letter-spacing: 0.24em; // 2.88px
+    color: $blush;
+  }
 }
 
-.workplaces__heroOverlay {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(
-    180deg,
-    rgba(15, 15, 16, 0.2) 0%,
-    rgba(15, 15, 16, 0.35) 100%
-  );
-}
+// Narrow screens: the photo sits behind the copy under a darker shade.
+@media (max-width: 900px) {
+  .wpHero {
+    align-items: flex-end;
 
-.workplaces__heroInner {
-  position: relative;
-  z-index: 1;
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  gap: clamp(22px, 3.5vw, 30px);
-  padding: clamp(56px, 10vh, 120px) $container-padding-x;
-}
+    &__img {
+      left: 0;
+      width: 100%;
+      object-position: center top;
+    }
 
-.workplaces__heroTitle {
-  margin: 0;
-  max-width: min(95vw, 42ch);
-  font-family: var(--fontTitle);
-  font-weight: 400;
-  letter-spacing: -0.03em;
-  color: $white;
-  font-size: clamp(28px, 4vw, 48px);
-  line-height: 1.12;
-}
+    &__fade {
+      display: none;
+    }
 
-.workplaces__heroSubtext {
-  margin: 0;
-  max-width: min(95vw, 62ch);
-  font-family: $font-body;
-  font-size: clamp(16px, 1.75vw, 18px);
-  line-height: 1.75;
-  color: rgba($white, 0.92);
+    &__shade {
+      background: linear-gradient(
+        180deg,
+        rgba($hero-bg, 0.35) 0%,
+        rgba($hero-bg, 0.8) 45%,
+        rgba($hero-bg, 0.94) 100%
+      );
+    }
+
+    &__title span {
+      display: inline;
+    }
+  }
 }

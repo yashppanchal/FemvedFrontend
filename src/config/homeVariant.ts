@@ -62,3 +62,6 @@ function previewVariant(): HomeVariant | null {
 export const HOME_VARIANT: HomeVariant = previewVariant() ?? configuredVariant(new Date());
 
 export const IS_WAITLIST_HOME = HOME_VARIANT === "waitlist";
+
+/** DOM id of the waitlist form at the bottom of the waitlist home (header "Join the waitlist" scrolls to it). */
+export const WAITLIST_FORM_ID = "waitlist";

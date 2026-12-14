@@ -1,0 +1,243 @@
+@use "../styles/waitlist-tokens" as *;
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Founders — Figma "Founders · desktop 1440" (node 296:899). fluid() sizes hit the
+// Figma value at 1440px wide and scale down for smaller screens.
+// ─────────────────────────────────────────────────────────────────────────────
+
+.founders {
+  font-family: $sans;
+  color: $ink;
+  background: $cream;
+  overflow-x: clip;
+
+  :where(h1, h2, p, blockquote) {
+    margin: 0;
+  }
+}
+
+// ── Intro ────────────────────────────────────────────────────────────────────
+
+.founders__intro {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: fluid(150, 72px) $gutter fluid(110, 56px);
+  text-align: center;
+}
+
+.founders__eyebrow {
+  font-family: $mono;
+  font-size: 12px;
+  letter-spacing: 0.24em; // 2.88px
+  text-transform: uppercase;
+  color: $bronze;
+}
+
+.founders__title {
+  margin-top: 26px;
+  font-family: $serif;
+  font-weight: 400;
+  font-size: fluid(72, 38px);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: $deep;
+}
+
+.founders__lead {
+  margin-top: 24px;
+  max-width: 720px;
+  font-family: $serif;
+  font-style: italic;
+  font-size: fluid(22, 18px);
+  line-height: 1.5;
+  color: $muted;
+}
+
+// ── Founder rows ─────────────────────────────────────────────────────────────
+
+.founder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: fluid(100, 40px);
+  padding: fluid(110, 56px) $gutter;
+  background: $cream;
+
+  &--reverse {
+    flex-direction: row-reverse;
+    background: $mist;
+  }
+
+  &__img {
+    flex: 0 1 520px;
+    width: 100%;
+    max-width: 520px;
+    height: auto;
+    aspect-ratio: 520 / 660;
+    object-fit: cover;
+    border-radius: 4px;
+    display: block;
+  }
+
+  &__story {
+    flex: 0 1 640px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 0;
+  }
+
+  &__role {
+    font-family: $mono;
+    font-size: 12px;
+    letter-spacing: 0.22em; // 2.64px
+    text-transform: uppercase;
+    white-space: pre-wrap;
+    color: $bronze;
+  }
+
+  &__headline {
+    margin-top: 22px;
+    max-width: 620px;
+    font-family: $serif;
+    font-weight: 400;
+    font-size: fluid(40, 28px);
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    color: $deep;
+  }
+
+  &__p {
+    max-width: 540px;
+    margin-top: 16px;
+    font-size: fluid(17, 16px);
+    line-height: 1.6;
+    color: $ink;
+  }
+
+  &__headline + &__p {
+    margin-top: 26px;
+  }
+
+  &__quote {
+    max-width: 524px;
+    margin: 28px 0;
+    padding-left: 24px;
+    border-left: 2px solid $rose;
+
+    p {
+      font-family: $serif;
+      font-style: italic;
+      font-size: fluid(24, 20px);
+      line-height: 1.4;
+      color: $deep;
+    }
+
+    + .founder__p {
+      margin-top: 0;
+    }
+  }
+
+  &__closing {
+    max-width: 540px;
+    margin-top: 28px;
+    font-family: $serif;
+    font-size: fluid(20, 18px);
+    line-height: 1.45;
+    color: $deep;
+  }
+
+  &__signature {
+    margin-top: 26px;
+    font-family: $serif;
+    font-style: italic;
+    font-size: 26px;
+    color: $deep;
+  }
+
+  &__p + &__signature {
+    margin-top: 40px;
+  }
+
+  &__caption {
+    margin-top: 4px;
+    font-family: $mono;
+    font-size: 10px;
+    letter-spacing: 0.22em; // 2.2px
+    text-transform: uppercase;
+    color: $muted;
+  }
+
+  &__srOnly {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+
+  // Founder & CEO row: larger role line and headline (Figma).
+  &--lead &__role {
+    font-size: fluid(16, 13px);
+    letter-spacing: 0.22em; // 3.52px
+    color: $deep;
+  }
+
+  &--lead &__headline {
+    max-width: 640px;
+    font-size: fluid(44, 30px);
+  }
+
+  &--lead &__caption {
+    font-size: 13px;
+    color: $deep;
+  }
+}
+
+// ── Join ─────────────────────────────────────────────────────────────────────
+
+.founders__join {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: fluid(130, 72px) $gutter;
+  text-align: center;
+  background: $deep;
+}
+
+.founders__joinTitle {
+  font-family: $serif;
+  font-weight: 400;
+  font-size: fluid(56, 36px);
+  letter-spacing: -0.02em;
+  color: $on-dark;
+}
+
+.founders__joinSub {
+  margin: 10px 0 34px;
+  font-family: $serif;
+  font-style: italic;
+  font-size: fluid(28, 20px);
+  color: $blush;
+}
+
+// ── Small screens: photo above the story ─────────────────────────────────────
+
+@media (max-width: 960px) {
+  .founder,
+  .founder--reverse {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .founder__img {
+    flex: none;
+    margin: 0 auto;
+  }
+
+  .founder__story {
+    flex: none;
+  }
+}

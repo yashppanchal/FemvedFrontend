@@ -1,7 +1,7 @@
 @use "../styles/variables" as *;
 
 /* ================================================================
-   Know Your Experts – editorial layout (matches Learn pages)
+   Know Your Team (founders + experts) – editorial layout (matches Learn pages)
    ================================================================ */
 
 /* ── Hero ── */
@@ -257,6 +257,60 @@
   border-radius: 20px;
   background: rgba($secondary-soft, 0.55);
   color: $primary;
+}
+
+/* ── Founders ── */
+.experts__founders {
+  width: 100vw;
+  margin-left: calc(50% - 50vw);
+  margin-right: calc(50% - 50vw);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(48px, 7vw, 80px) clamp(20px, 5vw, 60px);
+
+  background: #faf5ee; /* surface/cream */
+  border-top: 1px solid var(--border);
+}
+
+.founderCard {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.founderCard:hover {
+  color: inherit;
+}
+
+.founderCard__imageWrap {
+  aspect-ratio: 520 / 660;
+}
+
+.founderCard__headline {
+  margin: 0;
+  font-family: var(--fontTitle);
+  font-style: italic;
+  font-size: 15px;
+  line-height: 1.5;
+  color: var(--primary);
+}
+
+.experts__foundersLink {
+  margin-top: 32px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--primary);
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 4px;
+}
+
+.experts__foundersLink:hover {
+  color: var(--primaryHover);
 }
 
 /* ── Responsive ── */
