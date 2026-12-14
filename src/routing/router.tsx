@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { createBrowserRouter, Navigate } from "react-router-dom";
 import App from "../App";
-import { FOUNDERS_PATH, INTERNAL_NAV_ROUTES, KNOW_YOUR_TEAM_PATH } from "../nav/menu";
+import { INTERNAL_NAV_ROUTES, KNOW_YOUR_TEAM_PATH } from "../nav/menu";
 import AllPrograms from "../pages/AllPrograms";
 import Contact from "../pages/Contact";
 import CategoryProgramsPage from "../pages/CategoryProgramsPage";
@@ -9,7 +9,6 @@ import GuidedProgramDetail from "../pages/GuidedProgramDetail";
 import ProgramDetailPage from "../pages/ProgramDetailPage";
 import Home from "../pages/Home";
 import Login from "../pages/Login";
-import MeetTheTeam from "../pages/MeetTheTeam";
 import Register from "../pages/Register";
 import ForgotPassword from "../pages/ForgotPassword";
 import ResetPassword from "../pages/ResetPassword";
@@ -18,7 +17,6 @@ import ExpertClients from "../pages/ExpertClients";
 import AdminDashboard from "../pages/AdminDashboard";
 import ExpertDashboard from "../pages/ExpertDashboard";
 import OurStory from "../pages/OurStory";
-import KnowYourExperts from "../pages/KnowYourExperts";
 import Founders from "../pages/Founders";
 import NotFound from "../pages/NotFound";
 import OrderHistory from "../pages/OrderHistory";
@@ -55,7 +53,7 @@ export const router = createBrowserRouter([
       { index: true, element: <Home /> },
       { path: "/our-story", element: <OurStory /> },
       { path: "/about", element: <Navigate to="/our-story" replace /> },
-      { path: "/meet-the-team", element: <MeetTheTeam /> },
+      { path: "/meet-the-team", element: <Navigate to={KNOW_YOUR_TEAM_PATH} replace /> },
       { path: "/contact", element: <Contact /> },
       { path: "/all-guided-programs", element: <AllPrograms /> },
       { path: "/faqs", element: placeholderForRouteTitle("FAQs") },
@@ -97,13 +95,13 @@ export const router = createBrowserRouter([
         path: "/learn/founders-story",
         element: <Navigate to="/our-story" replace />,
       },
-      { path: KNOW_YOUR_TEAM_PATH, element: <KnowYourExperts /> },
+      { path: KNOW_YOUR_TEAM_PATH, element: <Founders /> },
       {
         path: "/learn/know-your-experts",
         element: <Navigate to={KNOW_YOUR_TEAM_PATH} replace />,
       },
-      { path: FOUNDERS_PATH, element: <Founders /> },
-      { path: "/founders", element: <Navigate to={FOUNDERS_PATH} replace /> },
+      { path: "/learn/founders", element: <Navigate to={KNOW_YOUR_TEAM_PATH} replace /> },
+      { path: "/founders", element: <Navigate to={KNOW_YOUR_TEAM_PATH} replace /> },
       { path: "/learn/podcast", element: <Podcast /> },
       { path: "/learn/articles", element: <Articles /> },
       { path: "/holistic-treatments/retreats", element: <Retreats /> },

@@ -36,11 +36,11 @@ export const WELLNESS_LIBRARY_NAV_PATH = "/wellness-library";
 /** Target route for Workplaces top-level nav (single click, no dropdown). */
 export const WORKPLACES_NAV_PATH = "/workplaces";
 
-/** Team page: founders, then the expert practitioners. Replaces /learn/know-your-experts. */
+/**
+ * Know Your Team: the founder and co-founders (Figma "Founders · desktop 1440").
+ * /learn/know-your-experts, /learn/founders, /founders and /meet-the-team redirect here.
+ */
 export const KNOW_YOUR_TEAM_PATH = "/learn/know-your-team";
-
-/** Founders page (Figma "Founders · desktop 1440"). */
-export const FOUNDERS_PATH = "/learn/founders";
 
 /** Legacy library category URLs still registered as placeholder routes. */
 const LIBRARY_CATEGORY_PLACEHOLDER_ROUTES: Array<{ path: string; title: string }> = [

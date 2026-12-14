@@ -3,9 +3,9 @@ import { WaitlistForm } from "../components/WaitlistForm";
 import { FOUNDERS } from "../data/founders";
 import { usePageTitle } from "../usePageTitle";
 
-/** Figma "Founders · desktop 1440" (node 296:899). */
+/** Know Your Team: Figma "Founders · desktop 1440" (node 296:899). Founder and co-founders only. */
 export default function Founders() {
-  usePageTitle("Our founders");
+  usePageTitle("Know Your Team");
 
   return (
     <div className="founders">

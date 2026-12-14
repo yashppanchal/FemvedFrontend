@@ -10,12 +10,12 @@ import { useEffect, useState } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import { CookieConsentProvider } from "./consent/useCookieConsent";
 import { IS_WAITLIST_HOME } from "./config/homeVariant";
-import { FOUNDERS_PATH, WORKPLACES_NAV_PATH } from "./nav/menu";
+import { KNOW_YOUR_TEAM_PATH, WORKPLACES_NAV_PATH } from "./nav/menu";
 
 const PAGE_TRANSITION_MS = 320;
 
 /** Pages that lay out their own full-width sections (no `.container` wrapper on <main>). */
-const FULL_BLEED_PATHS = new Set(["/", WORKPLACES_NAV_PATH, FOUNDERS_PATH]);
+const FULL_BLEED_PATHS = new Set(["/", WORKPLACES_NAV_PATH, KNOW_YOUR_TEAM_PATH]);
 
 function PageTransition({ children }: { children: ReactNode }) {
   const [phase, setPhase] = useState<"enter" | "exit">("exit");

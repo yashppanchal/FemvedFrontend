@@ -61,7 +61,9 @@
   align-items: center;
   justify-content: center;
   gap: fluid(100, 40px);
-  padding: fluid(110, 56px) $gutter;
+  // Figma: rows start 110px in; the story column stops 90px short of the edge
+  // (70px for the wider Founder & CEO story).
+  padding: fluid(110, 56px) fluid(90, 20px) fluid(110, 56px) fluid(110, 20px);
   background: $cream;
 
   &--reverse {
@@ -81,7 +83,7 @@
   }
 
   &__story {
-    flex: 0 1 640px;
+    flex: 0 1 620px;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
@@ -156,8 +158,9 @@
     color: $deep;
   }
 
+  // No closing line (Mandira): Figma keeps the closing line's 28px slot plus the 26px gap.
   &__p + &__signature {
-    margin-top: 40px;
+    margin-top: 54px;
   }
 
   &__caption {
@@ -178,7 +181,15 @@
     white-space: nowrap;
   }
 
-  // Founder & CEO row: larger role line and headline (Figma).
+  // Founder & CEO row: wider story, larger role line and headline (Figma).
+  &--lead {
+    padding-right: fluid(70, 20px);
+  }
+
+  &--lead &__story {
+    flex-basis: 640px;
+  }
+
   &--lead &__role {
     font-size: fluid(16, 13px);
     letter-spacing: 0.22em; // 3.52px
@@ -230,6 +241,7 @@
   .founder--reverse {
     flex-direction: column;
     align-items: stretch;
+    padding-inline: $gutter;
   }
 
   .founder__img {
